@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REMEMBEER | Crie Memórias. Brinde o Futuro.</title>
+<link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRE_zvoMo7zzQJjoJl1wZRwkp_RxFLBjfLUmOO7gazRaw&s" style="border-radius: 50px;">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--yellow:#FFC800;--black:#0A0A0A}
+  body{font-family:'Inter',sans-serif;background:var(--black);color:#fff;overflow-x:hidden}
+  img{max-width:100%;height:auto;display:block}
+  h1,h2,h3,.logo{font-family:'Archivo Black',sans-serif;letter-spacing:-.5px}
+  header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:3px solid var(--yellow);display:flex;justify-content:space-between;align-items:center;padding:16px 5%;gap:12px}
+  .logo{font-size:clamp(20px,4vw,28px);color:#fff;display:flex;align-items:center;gap:10px;cursor:pointer;white-space:nowrap;flex-shrink:0}.logo span{color:var(--yellow)}
+  .logo img{width:42px;height:52px;object-fit:contain;flex-shrink:0}
+  nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+  .btn{border:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.5px;border-radius:100px;transition:.3s;white-space:nowrap}
+  .btn-nav{background:transparent;color:#fff;border:2px solid #333;padding:10px 16px;font-size:12px}
+  .btn-nav:hover,.btn-nav.active{background:var(--yellow);color:#000;border-color:var(--yellow)}
+  .btn-yellow{background:var(--yellow);color:#000;padding:14px 26px;font-size:14px;box-shadow:0 8px 25px rgba(255,200,0,.35)}
+  .btn-yellow:hover{background:#fff;transform:translateY(-2px)}
+  .btn-outline{background:transparent;color:var(--yellow);border:2px solid var(--yellow);padding:13px 22px;font-size:13px}
+  .btn-outline:hover{background:var(--yellow);color:#000}
+  .btn-black{background:#fff;color:#000;padding:14px 28px}
+  .btn-inativo{cursor:default!important;pointer-events:none;opacity:1!important;transform:none!important}
+  .btn-inativo:hover{background:var(--yellow)!important;transform:none!important}
+  .btn-hero-unico{width:100%;max-width:640px;padding:18px 22px;font-size:15px;line-height:1.4;white-space:normal;text-transform:none;letter-spacing:0}
+  main{padding-top:72px;min-height:100vh}
+  .page{display:none}
+  .page.active{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  /* CARD AMARELO AGORA RETO, SÓ SOBE E DESCE */
+  @keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes animPula{0%{transform:translateY(0)}30%{transform:translateY(-10px) scale(1.05)}60%{transform:translateY(2px)}100%{transform:translateY(0)}}
+  @keyframes animBalanca{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg) translateX(-3px)}75%{transform:rotate(6deg) translateX(3px)}}
+  @keyframes animGira{0%{transform:rotate(0) scale(1)}50%{transform:rotate(-8deg) scale(1.08)}100%{transform:rotate(0) scale(1)}}
+  @keyframes animZoom{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+  @keyframes animPulsa{0%{box-shadow:0 0 0 0 rgba(255,200,0,.7)}70%{box-shadow:0 0 0 18px rgba(255,200,0,0)}100%{box-shadow:0 0 0 0 rgba(255,200,0,0)}}
+  @keyframes animPop{0%{transform:scale(1)}50%{transform:scale(.92)}100%{transform:scale(1.05)}}
+  @keyframes entraEsquerda{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes entraZoom{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+  @keyframes entraCima{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes entraGiro{from{opacity:0;transform:rotate(-2deg) translateY(20px)}to{opacity:1;transform:rotate(0) translateY(0)}}
+  /* MAIS MOVIMENTO NO SITE TODO - SÓ ISSO QUE FOI ADICIONADO */
+  @keyframes flutuaLeve{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes brilhaBadge{0%,100%{transform:scale(1);box-shadow:0 0 0 rgba(255,200,0,0)}50%{transform:scale(1.04);box-shadow:0 0 20px rgba(255,200,0,.5)}}
+  @keyframes sobeStat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes pulsoBotao{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  .anim-pula{animation:animPula .5s ease}
+  .anim-balanca{animation:animBalanca .5s ease}
+  .anim-gira{animation:animGira .5s ease}
+  .anim-zoom{animation:animZoom .5s ease}
+  .anim-pulsa{animation:animPulsa .7s ease}
+  .anim-pop{animation:animPop .4s ease}
+  .page.entra-esquerda{animation:entraEsquerda .45s ease}
+  .page.entra-zoom{animation:entraZoom .45s ease}
+  .page.entra-cima{animation:entraCima .45s ease}
+  .page.entra-giro{animation:entraGiro .45s ease}
+  .tab-btn{transition:.3s}
+  .tab-btn:active{transform:scale(.92) rotate(-2deg)}
+  .btn:active{transform:scale(.94)}
+  .hero-card{transition:transform .3s}
+  .card{transition:transform .3s}
+  .card:hover{transform:translateY(-4px) scale(1.01)}
+  .badge{animation:brilhaBadge 2.5s ease-in-out infinite}
+  .stat{animation:sobeStat 3s ease-in-out infinite}
+  .stat:nth-child(2){animation-delay:.3s}
+  .stat:nth-child(3){animation-delay:.6s}
+  .stat:nth-child(4){animation-delay:.9s}
+  .btn-yellow:not(.btn-inativo){animation:pulsoBotao 2.8s ease-in-out infinite}
+  .valor-card{transition:.3s}
+  .valor-card:hover{transform:translateY(-5px)}
+  .modelo{transition:.3s}
+  .modelo:hover{transform:translateY(-3px)}
+  .hero-card li{transition:.3s}
+  .hero-card li:hover{transform:translateX(6px) scale(1.02)}
+  /* FIM DO MOVIMENTO EXTRA */
+  .hero{min-height:calc(100vh - 72px);display:flex;align-items:center;padding:48px 5%;background:radial-gradient(circle at 80% 20%, #2a2200 0%, #0A0A0A 55%), linear-gradient(180deg,#0A0A0A,#141414)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;max-width:1250px;margin:0 auto;width:100%}
+  .badge{display:inline-block;background:var(--yellow);color:#000;font-weight:900;font-size:11px;letter-spacing:1.2px;padding:8px 14px;border-radius:100px;margin-bottom:18px}
+  .hero h1{font-size:clamp(38px,6vw,68px);line-height:.95;text-transform:uppercase}
+  .hero h1 .yellow{color:var(--yellow)}
+  .hero-title-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .hero-title-row img{width:clamp(70px,12vw,130px);height:auto;object-fit:contain;flex-shrink:0}
+  .hero p{margin:20px 0 24px;color:#CFCFCF;font-size:clamp(15px,2vw,18px);line-height:1.6;max-width:560px}
+  .hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+  .stats{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .stat{background:#1A1A1A;border:1px solid #2A2A2A;border-radius:18px;padding:14px 16px;min-width:120px;flex:1}
+  .stat b{font-size:26px;color:var(--yellow);display:block}.stat span{font-size:11px;color:#AAA;text-transform:uppercase;font-weight:700}
+  .hero-card{background:var(--yellow);color:#000;border-radius:28px;padding:26px;position:relative;overflow:hidden;animation:floatCard 3s ease-in-out infinite;width:100%}
+  .hero-card h3{font-size:clamp(22px,3.5vw,32px);line-height:1.05;text-transform:uppercase}
+  .hero-card p{margin:14px 0;color:#222;font-weight:600;line-height:1.5}
+  .hero-card ul{list-style:none;margin:18px 0;display:grid;gap:10px}
+  .hero-card li{background:#000;color:var(--yellow);padding:10px 14px;border-radius:12px;font-weight:800;font-size:13px}
+  section{padding:48px 5%;max-width:1250px;margin:0 auto;width:100%}
+  .label{color:var(--yellow);font-weight:900;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+  h2{font-size:clamp(28px,5vw,48px);line-height:1.05;text-transform:uppercase;margin:12px 0 16px}h2 span{color:var(--yellow)}
+  .section-desc{color:#BDBDBD;font-size:16px;line-height:1.7;max-width:760px}
+  .tabs{display:flex;gap:8px;margin:24px 0;flex-wrap:wrap}
+  .tab-btn{background:#1A1A1A;color:#fff;border:2px solid #2A2A2A;padding:11px 18px;border-radius:100px;font-weight:800;cursor:pointer;font-size:13px}
+  .tab-btn.active{background:var(--yellow);color:#000;border-color:var(--yellow)}
+  .sobre-box{background:#141414;border:1px solid #262626;border-radius:28px;padding:clamp(20px,4vw,38px);line-height:1.85;color:#D8D8D8;font-size:16px}
+  .sobre-box p{margin-bottom:16px}.sobre-box b{color:#fff}.sobre-box strong{color:var(--yellow)}
+  .sobre-tab{display:none}
+  .sobre-tab.active{display:block;animation:fadeIn .3s ease}
+  .highlight{border-left:5px solid var(--yellow);padding-left:16px;font-size:clamp(17px,2.5vw,20px);font-weight:800;color:#fff;line-height:1.5;margin:20px 0}
+  .valores-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px}
+  .valor-card{background:#000;border:1px solid #2A2A2A;border-radius:20px;padding:20px;text-align:left}
+  .valor-num{font-family:'Archivo Black',sans-serif;font-size:30px;color:var(--yellow);line-height:1}
+  .valor-card h3{font-size:16px;margin:10px 0 8px;line-height:1.3;text-transform:uppercase}
+  .valor-card p{color:#D8D8D8;font-size:14px;line-height:1.65;margin:0}
+  .franquia{background:var(--yellow);color:#000;border-radius:28px;padding:clamp(22px,4vw,42px);width:100%}
+  .franquia h2{color:#000}.franquia h2 span{background:#000;color:var(--yellow);padding:0 8px;border-radius:8px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0}
+  .card{background:#000;color:#fff;border-radius:22px;padding:22px;text-align:left}
+  .card i{font-size:30px;display:block;margin-bottom:10px}.card h3{font-size:18px;text-transform:uppercase;margin-bottom:8px}.card h3 span{color:var(--yellow)}.card p{color:#BFBFBF;font-size:14.5px;line-height:1.6}
+  .card .detail{margin-top:14px;padding-top:14px;border-top:1px solid #2A2A2A}
+  .card .detail b{color:#fff;font-size:13px;letter-spacing:.5px;text-transform:uppercase}
+  .card .detail p{margin:6px 0 12px;color:#D8D8D8;font-size:14.5px;line-height:1.65}
+  .card .detail b.yellow{color:var(--yellow)}
+  .franquia-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+  .btn-dark{background:#000;color:var(--yellow);padding:15px 26px}.btn-dark:hover{background:#222}
+  .btn-lucro{background:#000;color:var(--yellow);padding:18px 38px;font-size:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .btn-lucro:hover{background:#222;transform:translateY(-2px)}
+  .modelo{display:grid;grid-template-columns:380px 1fr;gap:24px;align-items:center;border-radius:28px;padding:24px;margin-top:18px;overflow:hidden;width:100%}
+  .modelo img{width:100%;height:320px;object-fit:contain;background:#FFC800;border-radius:14px;display:block}
+  .modelo-foto{padding:12px;border-radius:20px;text-align:center;width:100%}
+  .pill{display:inline-block;font-family:'Archivo Black',sans-serif;font-size:12px;letter-spacing:1px;padding:10px 14px;border-radius:100px;margin-top:12px}
+  .badge2{display:inline-block;font-weight:900;font-size:11px;letter-spacing:1.2px;padding:7px 12px;border-radius:100px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+  .tags button{border:none;padding:10px 16px;border-radius:100px;font-weight:900;font-size:12px;cursor:pointer}
+  footer{background:#000;border-top:3px solid var(--yellow);padding:36px 5%;text-align:center}
+  footer .logo{font-size:28px;justify-content:center}
+  @media(max-width:1024px){.hero-grid{grid-template-columns:1fr;gap:28px}.grid{grid-template-columns:repeat(2,1fr)}.modelo{grid-template-columns:1fr}.modelo img{height:300px}}
+  @media(max-width:768px){
+    header{flex-direction:column;padding:12px 4%;gap:10px}
+    header nav{justify-content:center;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}
+    header nav::-webkit-scrollbar{display:none}
+    main{padding-top:132px}
+    .hero{min-height:auto;padding:36px 4%}
+    h2{font-size:30px}
+    .grid,.grid-2,.valores-grid{grid-template-columns:1fr}
+    .modelo{padding:16px}
+    .modelo img{height:240px}
+    .sobre-box{padding:20px}
+    .franquia{padding:20px;border-radius:22px}
+    .btn-yellow,.btn-outline,.btn-black{width:100%;text-align:center;padding:14px 16px}
+    .tab-btn{flex:1;min-width:120px;text-align:center}
+    .stats .stat{min-width:calc(50% - 6px)}
+    footer .logo{font-size:24px}
+  }
+  @media(max-width:420px){
+    .hero h1{font-size:36px}
+    .hero-title-row img{width:64px}
+    .stats .stat{min-width:100%}
+    .modelo img{height:200px}
+    .modelo h3{font-size:28px!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" onclick="showPage('inicio')"><img src="https://ajfans.s3.amazonaws.com/056ba46d8d15b1551056e48f8a26f6ed109.png" alt="Remembeer" style="width: 200px; "></div>
+  <nav>
+    <button class="btn btn-nav active" id="btn-inicio" onclick="showPage('inicio')">Início</button>
+    <button class="btn btn-nav" id="btn-sobre" onclick="showPage('sobre')">Sobre Nós</button>
+    <button class="btn btn-nav" id="btn-franquias" onclick="showPage('franquias')">Franquias</button>
+    <button class="btn btn-nav" id="btn-experiencia" onclick="showPage('experiencia')">Sua Experiência</button>
+    <button class="btn btn-yellow" id="btn-franqueado" onclick="window.open('https://remembeer.com.br/station/', '_blank')">QUERO SER FRANQUEADO →</button>
+  </nav>
+</header>
+
+<main>
+<div id="inicio" class="page active">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="badge">★ 10 ANOS • 22 ESTADOS • 5 PAÍSES</span>
+        <h1>LEMBRE.<br>BRINDE.<br>
+          <span class="hero-title-row"><span class="yellow">REMEMBEER</span></span>
+        </h1>
+        <p>A maior rede de autoatendimento de bebidas do Brasil. Você é o protagonista do seu brinde: sem fila, sem espera, do seu jeito.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-yellow btn-inativo btn-hero-unico" disabled>Conheça nossa história, veja nossas franquias, venha fazer parte da família Remembeer!</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>2016</b><span>Fundada no PR</span></div>
+          <div class="stat"><b>22</b><span>Estados</span></div>
+          <div class="stat"><b>5</b><span>Países</span></div>
+          <div class="stat"><b>1000+</b><span>Cervejarias Conectadas</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>O PUB INTELIGENTE QUE TRABALHA POR VOCÊ</h3>
+        <p>Autoatendimento, tecnologia e liberdade. O cliente serve, o franqueado lucra, a memória fica.</p>
+        <ul>
+          <li>✓ SEM FILA, SEM GARÇOM, SEM ESPERA</li>
+          <li>✓ VOCÊ SERVE NA MEDIDA CERTA</li>
+          <li>✓ TECNOLOGIA 100% REMEMBEER</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="sobre" class="page">
+  <section>
+    <span class="label">● Sobre Nós</span>
+    <h2>NOSSA HISTÓRIA <span>É FEITA DE MEMÓRIAS</span></h2>
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-origem" onclick="showSobre('origem')">Nossa Origem</button>
+      <button class="tab-btn" id="tab-virada" onclick="showSobre('virada')">Nossa Virada</button>
+      <button class="tab-btn" id="tab-proposito" onclick="showSobre('proposito')">Nosso Propósito</button>
+      <button class="tab-btn" id="tab-valores" onclick="showSobre('valores')">Nossos Valores</button>
+    </div>
+    <div class="sobre-box">
+      <div id="sobre-origem" class="sobre-tab active">
+        <p>Toda grande história começa com uma vontade simples de <b>aproximar pessoas</b>. No caso da Remembeer, essa jornada teve início em <strong>2016, no sul do Brasil</strong> — mais precisamente em <b>São José dos Pinhais, no Paraná</b>.</p>
+        <p>Naquele momento, o fundador <b>Jean Moro, natural de Rio Negro (PR)</b>, enxergou algo que ia muito além da bebida: a <b>paixão das pessoas pela cerveja artesanal</b> e o desejo de descobrir novos sabores. A Remembeer não nasceu logo de cara como uma chopeira; ela surgiu primeiro no mundo digital, como uma <strong>startup e um aplicativo colaborativo</strong> feito para conectar apreciadores a mais de mil cervejarias e milhares de rótulos espalhados pelo país.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn btn-yellow">NOSSA MISSÃO: CRIAR MEMÓRIAS</button>
+          <button class="btn btn-outline">DESDE 2016 • PARANÁ → MUNDO</button>
+        </div>
+      </div>
+      <div id="sobre-virada" class="sobre-tab">
+        <p>A plataforma cresceu tanto e ganhou tanta confiança que se tornou o <b>aplicativo oficial dos maiores festivais de cerveja do Brasil</b>. Mas, estando no meio das festas, dos brindes e da música, veio a grande virada de chave: por que deixar essa conexão presa apenas na tela do celular, se a melhor parte da cerveja acontece no encontro olho no olho?</p>
+        <div class="highlight">Foi assim que o que era bom no online ganhou vida no mundo real.</div>
+        <p>A empresa decidiu unir sua <b>alma tecnológica à liberdade do autoatendimento</b>, criando pubs inteligentes e estações autônomas onde cada pessoa pudesse ser protagonista do próprio brinde — escolhendo seu chope, servindo na medida certa e aproveitando o tempo sem filas ou barreiras.</p>
+      </div>
+      <div id="sobre-proposito" class="sobre-tab">
+        <p>O que começou como uma ideia inquieta no Paraná atravessou fronteiras. Ao completar <strong>10 anos de história</strong>, a Remembeer se transformou em uma das <b>maiores redes de autoatendimento de bebidas</b>, levando essa experiência para dezenas de cidades em <strong>22 estados brasileiros e alcançando cinco países</strong>.</p>
+        <p>O próprio nome carrega a essência dessa caminhada: a união de <strong>remember (lembrar) e beer (cerveja)</strong>. Porque, desde o primeiro código escrito lá em 2016 até cada torneira aberta hoje ao redor do mundo, o propósito nunca mudou: <strong>transformar um simples copo de chope no cenário perfeito para criar memórias que a gente nunca vai esquecer.</strong></p>
+        <div class="highlight">Remember + Beer = Memórias que nunca se esquecem.</div>
+      </div>
+      <div id="sobre-valores" class="sobre-tab">
+        <p>Os mesmos seis valores orientam franqueadora, equipe e franqueados.</p>
+        <div class="valores-grid">
+          <div class="valor-card"><div class="valor-num">01</div><h3>Atitude para fazer acontecer</h3><p>Não ao ceticismo. Buscamos caminhos e assumimos a iniciativa. Transformamos problemas em alternativas, testamos soluções e ajustamos a rota com base em evidências.</p></div>
+          <div class="valor-card"><div class="valor-num">02</div><h3>Criatividade e execução</h3><p>Pensamos além do que já existe e transformamos ideias em soluções que melhoram a experiência, a operação e os resultados.</p></div>
+          <div class="valor-card"><div class="valor-num">03</div><h3>Atenção fanática aos detalhes</h3><p>Cuidamos de cada entrega. Trabalhamos com padrões claros, conferimos a qualidade e corrigimos as causas dos erros.</p></div>
+          <div class="valor-card"><div class="valor-num">04</div><h3>Autonomia com integridade e transparência</h3><p>Agimos com postura de dono, assumimos responsabilidades e cumprimos acordos. Comunicamos decisões, riscos e erros com honestidade.</p></div>
+          <div class="valor-card"><div class="valor-num">05</div><h3>Excelência na experiência sensorial</h3><p>Cuidamos da qualidade e da consistência do produto, da temperatura, da higiene, da apresentação e do atendimento em cada unidade.</p></div>
+          <div class="valor-card"><div class="valor-num">06</div><h3>Família e pertencimento</h3><p>Respeitamos as pessoas e suas famílias. Fortalecemos a cooperação e criamos oportunidades de desenvolvimento, reconhecimento e participação para equipe e franqueados.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="experiencia" class="page">
+  <section>
+    <span class="label">● Sua Experiência</span>
+    <h2>SUA EXPERIÊNCIA. <span>DO SEU JEITO.</span></h2>
+    <p class="section-desc">Você no controle total. Sem fila, sem espera, sem complicação. É assim que um brinde deveria ser.</p>
+    <div class="grid-2" style="margin-top:28px">
+      <div class="card"><i></i><h3>1. <span>Escolha sem pressa</span></h3><p>Explore diferentes estilos de chope artesanal, sempre frescos e na temperatura ideal.</p></div>
+      <div class="card"><i></i><h3>2. <span>Você no controle</span></h3><p>Aproxime seu cartão ou celular, destrave a torneira e sinta o prazer de servir o seu próprio chope.</p></div>
+      <div class="card"><i></i><h3>3. <span>Na medida da sua vontade</span></h3><p>Pague exatamente pelos mililitros que servir. Quer só provar um pouquinho? Pode. Quer encher o copo? É só puxar.</p></div>
+      <div class="card"><i></i><h3>4. <span>Mais tempo para o que importa</span></h3><p>Sem filas e sem espera para fechar a conta. Volte para a mesa e aproveite cada segundo com quem está ao seu lado.</p></div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px">
+      <button class="btn btn-yellow btn-inativo" disabled>Venha viver essa experiência!</button>
+    </div>
+  </section>
+</div>
+
+<div id="franquias" class="page">
+  <section style="padding-top:20px">
+    <div class="franquia">
+      <span class="label" style="color:#000">● Nossas Franquias</span>
+      <h2>SEJA DONO DE UM <span>NEGÓCIO QUE É PURA MEMÓRIA</span></h2>
+      <p style="color:#222;font-weight:600;font-size:17px;line-height:1.6;max-width:800px">A Remembeer não vende só chope. Ela entrega um modelo inteligente, tecnológico e pronto para escalar, com uma marca que as pessoas já amam e reconhecem em todo o Brasil.</p>
+      <div class="grid-2">
+        <div class="card"><i></i><h3>1. Tecnologia <span>Exclusiva</span></h3><div class="detail"><b class="yellow">• O que é:</b><p>Um ecossistema completo de hardware (máquinas e torneiras) e software desenvolvido pela própria engenharia da Remembeer, sem depender de sistemas terceirizados.</p><b class="yellow">• Como funciona na prática:</b><p>O cliente aproxima o cartão, pulseira ou celular da torneira (via NFC/RFID) ou paga direto na tela touchscreen. Sensores digitais medem cada mililitro servido e cortam o fluxo automaticamente ao final do saldo. Enquanto isso, o franqueado acompanha tudo pelo celular em tempo real: faturamento por torneira, nível dos barris e temperatura das câmaras frias.</p></div></div>
+        <div class="card"><i></i><h3>2. Marca <span>Forte & Desejada</span></h3><div class="detail"><b class="yellow">• O que é:</b><p>A autoridade de uma empresa pioneira no setor BeerTech, com uma década de mercado e forte apelo emocional junto aos amantes de cerveja.</p><b class="yellow">• Como funciona na prática:</b><p>Por ter nascido como o aplicativo oficial dos maiores festivais de cerveja do Brasil e construído uma comunidade apaixonada ao longo de 10 anos, o franqueado não começa do zero. Ele já abre as portas com uma marca reconhecida, que desperta curiosidade imediata e atrai clientes prontos para viver a novidade.</p></div></div>
+        <div class="card"><i></i><h3>3. Operação <span>Enxuta</span></h3><div class="detail"><b class="yellow">• O que é:</b><p>Um modelo de negócio desenhado para ter custos fixos baixos, alta margem de lucro e máxima eficiência operacional.</p><b class="yellow">• Como funciona na prática:</b><p>Como o próprio cliente escolhe, serve e paga pela bebida, elimina-se a necessidade de grandes equipes de garçons ou operadores de caixa. Além disso, a medição eletrônica por mililitro acaba com o desperdício de chope (como copos tirados com excesso de espuma ou perdas no balcão), garantindo que 100% do barril seja convertido em faturamento.</p></div></div>
+        <div class="card"><i></i><h3>4. Suporte <span>Completo</span></h3><div class="detail"><b class="yellow">• O que é:</b><p>Acompanhamento próximo da franqueadora em todas as etapas da jornada do empreendedor, antes e depois de abrir a unidade.</p><b class="yellow">• Como funciona na prática:</b><p>A equipe da Remembeer auxilia desde a escolha e validação do ponto comercial até o projeto arquitetônico e montagem dos equipamentos. Antes da inauguração, o franqueado e sua equipe passam por treinamentos técnicos e comerciais, além de receberem materiais de marketing, campanhas prontas e consultoria contínua para manter a operação sempre lucrativa.</p></div></div>
+        <div class="card"><i></i><h3>5. Escala <span>Nacional e Internacional</span></h3><div class="detail"><b class="yellow">• O que é:</b><p>A segurança de investir em uma rede sólida, testada em diferentes perfis de público e regiões.</p><b class="yellow">• Como funciona na prática:</b><p>Com operações ativas em 22 estados brasileiros e 5 países, o modelo já superou os desafios de diferentes mercados, climas e legislações. Para o franqueado, isso significa acesso a melhores negociações com grandes cervejarias e fornecedores, além da troca constante de boas práticas com dezenas de outros operadores da rede.</p></div></div>
+        <div class="card"><i></i><h3>6. Experiência <span>Que Fideliza</span></h3><div class="detail"><b class="yellow">• O que é:</b><p>O diferencial competitivo que transforma uma simples ida ao bar ou evento em um momento memorável.</p><b class="yellow">• Como funciona na prática:</b><p>Ao dar liberdade total para o cliente testar diferentes rótulos, servir a quantidade exata que deseja e não enfrentar filas, o consumo deixa de ser transacional e passa a ser uma diversão. Essa autonomia cria conexão emocional — o cliente volta não apenas pela bebida gelada, mas pela sensação de protagonismo e pelos bons momentos vividos com os amigos.</p></div></div>
+      </div>
+      <div class="modelo" style="background:#000">
+        <div class="modelo-foto" style="background:#FFC800"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRYwjBaf3aMoAtTwys3QdI82s5Hr53VsURxRsFd-hJ89JyTS-_5f7HyrU&s=10" alt="Remembeer Station"><div class="pill" style="background:#000;color:#FFC800">★ MODELO COMPACTO • STATION ★</div></div>
+        <div><span class="badge2" style="background:#FFC800;color:#000">NOVO MODELO DE FRANQUIA</span><h3 style="color:#fff;font-size:38px;margin:16px 0">REMEMBEER <span style="color:#FFC800">STATION</span></h3><p style="color:#D8D8D8;font-size:16.5px;line-height:1.7">Invista em um modelo compacto com padrão máximo de qualidade. Equipada com tecnologia proprietária e o suporte de uma rede internacional, a Remembeer Station transforma qualquer espaço em uma operação eficiente, autônoma e sem desperdícios.</p><div class="tags"><button style="background:#FFC800;color:#000">✓ COMPACTA</button><button style="background:transparent;color:#FFC800;border:2px solid #FFC800">✓ AUTÔNOMA</button><button style="background:transparent;color:#fff;border:2px solid #333">✓ SEM DESPERDÍCIO</button></div></div>
+      </div>
+      <div class="modelo" style="background:#FFC800">
+        <div><span class="badge2" style="background:#000;color:#FFC800">MODELO MÓVEL • GRANDES EVENTOS</span><h3 style="color:#000;font-size:38px;margin:16px 0">REMEMBEER <span style="background:#000;color:#FFC800;padding:0 10px;border-radius:8px">SMART</span></h3><p style="color:#222;font-size:16.5px;line-height:1.7;font-weight:500">Remembeer Smart : mobilidade, tecnologia e alta performance para grandes eventos. Um quiosque móvel com autoatendimento inteligente que leva a experiência de um pub completo para onde o público estiver.</p><div class="tags"><button style="background:#000;color:#FFC800">✓ MÓVEL</button><button style="background:transparent;color:#000;border:2px solid #000">✓ ALTA PERFORMANCE</button><button style="background:transparent;color:#000;border:2px solid #000">✓ ZERO FILAS</button></div></div>
+        <div class="modelo-foto" style="background:#000"><img src="https://gpsbirra.com/wp-content/uploads/2025/06/imagen-de-whatsapp-2025-06-23-a-las-17.58.14_476e2060.jpg" alt="Smart"><div class="pill" style="background:#FFC800;color:#000">★ QUIOSQUE INTELIGENTE • SMART ★</div><p style="color:#BFBFBF;font-size:13px;margin-top:10px">Leve o pub completo para festas, shows e festivais.</p></div>
+      </div>
+      <div class="modelo" style="background:#141414;border:2px solid #FFC800">
+        <div class="modelo-foto" style="background:#FFC800"><img src="https://www.riomaframix.com.br/admin/image/noticia/119934/119934-1thumb-squad.webp" alt="Pub"><div class="pill" style="background:#000;color:#FFC800">★ PONTO DE ENCONTRO • PUB ★</div></div>
+        <div><span class="badge2" style="background:#FFC800;color:#000">MODELO COMPLETO • ESPAÇO FÍSICO</span><h3 style="color:#fff;font-size:38px;margin:16px 0">REMEMBEER <span style="color:#FFC800">PUB</span></h3><p style="color:#D8D8D8;font-size:16.5px;line-height:1.7">Pub = Construa o ponto de encontro favorito da sua cidade. O Remembeer Pub une o calor humano de um bar apaixonante à liberdade do autoatendimento inteligente.</p><div class="tags"><button style="background:#FFC800;color:#000">✓ ESPAÇO COMPLETO</button><button style="background:transparent;color:#FFC800;border:2px solid #FFC800">✓ CHEIO DE ALMA</button><button style="background:transparent;color:#fff;border:2px solid #333">✓ NEGÓCIO SÓLIDO</button></div></div>
+      </div>
+      <p style="text-align:center;margin-top:24px;font-weight:800;font-size:13px;letter-spacing:1px">✓ SEM FILA ✓ SEM COMPLICAÇÃO ✓ SÓ MEMÓRIAS BOAS</p>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="logo"><img src="https://ajfans.s3.amazonaws.com/056ba46d8d15b1551056e48f8a26f6ed109.png" alt="Remembeer" style="width: 200px; "></div>
+  <p style="color:#999;margin:12px 0">Remember + Beer = Memórias que nunca se esquecem. Desde 2016.</p>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+    <button class="btn btn-yellow btn-inativo" disabled>SEJA UM DOS NOSSOS FRANQUEADOS</button>
+  </div>
+  <p style="color:#666;font-size:12px;margin-top:20px">© 2026 Remembeer. Todos os direitos reservados. Beba com moderação. Proibido para menores de 18 anos.</p>
+</footer>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.classList.remove('entra-esquerda','entra-zoom','entra-cima','entra-giro')});
+  var page=document.getElementById(id);
+  page.classList.add('active');
+  if(id==='inicio') page.classList.add('entra-esquerda');
+  if(id==='sobre') page.classList.add('entra-zoom');
+  if(id==='franquias') page.classList.add('entra-giro');
+  if(id==='experiencia') page.classList.add('entra-cima');
+  document.querySelectorAll('.btn-nav').forEach(b=>b.classList.remove('active'));
+  var btn=document.getElementById('btn-'+id);
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showSobre(tab){
+  document.querySelectorAll('.sobre-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('sobre-'+tab).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+}
+function animaBotao(btn,classe){
+  btn.classList.remove('anim-pula','anim-balanca','anim-gira','anim-zoom','anim-pulsa','anim-pop');
+  void btn.offsetWidth;
+  btn.classList.add(classe);
+  setTimeout(()=>btn.classList.remove(classe),600);
+}
+document.getElementById('btn-inicio').addEventListener('click',function(){animaBotao(this,'anim-pula')});
+document.getElementById('btn-sobre').addEventListener('click',function(){animaBotao(this,'anim-balanca')});
+document.getElementById('btn-franquias').addEventListener('click',function(){animaBotao(this,'anim-gira')});
+document.getElementById('btn-experiencia').addEventListener('click',function(){animaBotao(this,'anim-zoom')});
+document.getElementById('btn-franqueado').addEventListener('click',function(){animaBotao(this,'anim-pulsa')});
+document.querySelectorAll('.btn-yellow').forEach(function(b){
+  if(b.id!=='btn-franqueado' && !b.disabled){
+    b.addEventListener('click',function(){animaBotao(this,'anim-pop')});
+  }
+});
+</script>
+</body>
+</html>

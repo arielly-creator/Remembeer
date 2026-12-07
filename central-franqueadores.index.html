@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central do Franqueado | REMEMBEER</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0A0A0A;color:#fff;display:flex;min-height:100vh}
+.sidebar{width:250px;background:#000;border-right:3px solid #FFC800;padding:24px 18px;position:fixed;height:100vh}
+.sidebar .logo{font-family:'Archivo Black',sans-serif;font-size:24px;margin-bottom:8px}.sidebar .logo span{color:#FFC800}
+.sidebar small{color:#999;display:block;margin-bottom:20px}
+.menu a{display:block;padding:12px 14px;border-radius:12px;color:#DDD;text-decoration:none;font-weight:700;font-size:14px;margin-bottom:6px}
+.menu a.active,.menu a:hover{background:#FFC800;color:#000}
+.main{margin-left:250px;flex:1;padding:24px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.top h1{font-size:26px;text-transform:uppercase}.top h1 span{color:#FFC800}
+.btn{background:#FFC800;color:#000;border:none;padding:12px 20px;border-radius:100px;font-weight:900;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.card{background:#1A1A1A;border:1px solid #2A2A2A;border-radius:20px;padding:18px}
+.card small{color:#AAA;text-transform:uppercase;font-size:11px;font-weight:800}.card b{font-size:26px;color:#FFC800;display:block;margin:6px 0}.card p{color:#BBB;font-size:13px}
+.bar{height:10px;background:#333;border-radius:100px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:#FFC800;width:84%}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+.box{background:#141414;border:1px solid #262626;border-radius:20px;padding:20px}
+.box h3{margin-bottom:12px;text-transform:uppercase}
+.alerta{background:#000;border-left:5px solid #FFC800;padding:12px 14px;border-radius:12px;margin-bottom:10px;font-size:14px}
+.ranking{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #262626;font-size:14px}
+.ranking b{color:#FFC800}
+@media(max-width:900px){.sidebar{display:none}.main{margin-left:0}.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<div class="logo">REMEM<span>BEER</span></div>
+<small>CENTRAL DO FRANQUEADO<br>Unidade: Station - Cuparaque / MG</small>
+<div class="menu">
+<a href="#" class="active">🏠 Início</a>
+<a href="#">📍 Minha Unidade</a>
+<a href="#">💰 Financeiro</a>
+<a href="#">🎓 Treinamentos</a>
+<a href="#">📄 Manuais</a>
+<a href="#">🛒 Pedidos</a>
+<a href="#">📢 Marketing</a>
+<a href="#">🎧 Chamados</a>
+<a href="#">📣 Comunicados</a>
+</div>
+</div>
+<div class="main">
+<div class="top"><div><h1>Olá, <span>Franqueado!</span></h1><p style="color:#AAA">Aqui está o resumo da sua unidade hoje.</p></div><button class="btn">+ ABRIR CHAMADO</button></div>
+<div class="cards">
+<div class="card"><small>Faturamento do mês</small><b>R$ 42.300</b><p>↑ 12% vs mês passado</p></div>
+<div class="card"><small>Royalties</small><b>R$ 4.230</b><p>Vence dia 10 • Ver boleto →</p></div>
+<div class="card"><small>Minha meta</small><b>84%</b><div class="bar"><i></i></div><p>Faltam R$ 8.100 pra bater a meta</p></div>
+<div class="card"><small>Ranking da rede</small><b>3º de 42</b><p>Você subiu 2 posições!</p></div>
+</div>
+<div class="grid">
+<div class="box"><h3>📊 Faturamento por torneira - Últimos 7 dias</h3><p style="color:#BBB">Torneira 1 - IPA: R$ 8.200<br><br>Torneira 2 - Pilsen: R$ 12.400<br><br>Torneira 3 - Stout: R$ 5.600<br><br>Torneira 4 - Lager: R$ 9.800</p><p style="margin-top:14px;color:#FFC800;font-weight:800">Total da semana: R$ 36.000</p></div>
+<div class="box"><h3>⚠️ Alertas da sua unidade</h3><div class="alerta">🔧 Torneira 3 com fluxo baixo - verificar</div><div class="alerta">📣 2 comunicados não lidos</div><div class="alerta">🎓 Curso Higienização vence em 3 dias</div><h3 style="margin-top:18px">🏆 Ranking da rede</h3><div class="ranking"><span>1º - Station BH / MG</span><b>R$ 68.000</b></div><div class="ranking"><span>2º - Pub Curitiba / PR</span><b>R$ 54.200</b></div><div class="ranking"><span>3º - Você - Cuparaque</span><b>R$ 42.300</b></div></div>
+</div>
+</div>
+</body>
+</html>
